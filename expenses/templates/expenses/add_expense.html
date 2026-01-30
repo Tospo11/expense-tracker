@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Expense</title>
+</head>
+<body>
+
+<h2>Add Expense</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Category:</label><br>
+    <select name="category" required>
+        <option value="">Select category</option>
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Bills">Bills</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Others">Others</option>
+    </select><br><br>
+
+    <label>Amount:</label><br>
+    <input type="number" name="amount" required><br><br>
+    <label>Description:</label><br>
+    <input type="text" name="description"><br><br>
+
+    <label>Date:</label><br>
+    <input type="date" name="date" required><br><br>
+
+    <button type="submit">Save Expense</button>
+</form>
+
+<br>
+
+<a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+</body>
+</html>

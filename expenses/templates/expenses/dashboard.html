@@ -1,0 +1,46 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h2>Expense Dashboard</h2>
+
+    <a href="./add_expense.html">➕ Add Expense</a>
+
+    <h3>Total Expenses: ₦{{ total_expense }}</h3>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense.date }}</td>
+            <td>₦{{ expense.amount }}</td>
+            <td>{{ expense.category }}</td>
+            <td>{{ expense.description }}</td>
+            <td>
+                <a href="{% url 'edit_expense' expense.id %}">Edit</a> |
+                <a href="{% url 'delete_expense' expense.id %}" onclick="return confirm('Are you sure you want to delete this expense?');">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No expenses added yet</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
